@@ -6,7 +6,7 @@ from payments.models import WebhookEvent
 
 
 class Command(BaseCommand):
-    help = "Reset the demo orders and clear received payment events."
+    help = "Reset orders 1-3 and clear received payment events."
 
     @transaction.atomic
     def handle(self, *args, **options):

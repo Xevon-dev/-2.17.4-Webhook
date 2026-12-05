@@ -1,4 +1,4 @@
-"""Send a demo PayBuddy webhook directly to the shop's webhook endpoint."""
+"""Send a PayBuddy webhook directly to the shop's webhook endpoint."""
 
 import argparse
 import os
