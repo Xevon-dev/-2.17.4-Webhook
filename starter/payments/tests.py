@@ -10,7 +10,7 @@ from payments.models import WebhookEvent
 
 
 class PaymentWebhookTests(APITestCase):
-    fixtures = ["orders.json"]
+    fixtures = ["orders"]
 
     def setUp(self):
         self.url = "/api/webhooks/payment/"
@@ -64,6 +64,16 @@ class PaymentWebhookTests(APITestCase):
             set(response.json()), {"event", "order_id", "amount"}
         )
         self.assertEqual(WebhookEvent.objects.count(), 0)
+
+    def test_event_id_over_storage_limit_is_rejected(self):
+        payload = {**self.payload, "event_id": "e" * 101}
+
+        response = self.client.post(self.url, payload, format="json")
+
+        self.assertEqual(response.status_code, 400)
+        self.assertIn("event_id", response.json())
+        self.assertEqual(WebhookEvent.objects.count(), 0)
+        self.assertEqual(Order.objects.get(pk=1).status, Order.Status.PENDING)
 
     def test_missing_order_returns_exact_not_found_body(self):
         payload = {**self.payload, "order_id": 999}
@@ -204,7 +214,7 @@ class PaymentWebhookTests(APITestCase):
 
 
 class StartPaymentTests(APITestCase):
-    fixtures = ["orders.json"]
+    fixtures = ["orders"]
 
     @override_settings(
         PAYBUDDY_API_URL="http://paybuddy.test",
