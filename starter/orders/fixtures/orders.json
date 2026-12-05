@@ -1,0 +1,35 @@
+[
+  {
+    "model": "orders.order",
+    "pk": 1,
+    "fields": {
+      "customer_name": "Alice",
+      "amount": "1500.00",
+      "status": "PENDING",
+      "created_at": "2025-01-01T00:00:00Z",
+      "updated_at": "2025-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "orders.order",
+    "pk": 2,
+    "fields": {
+      "customer_name": "Bob",
+      "amount": "750.00",
+      "status": "PENDING",
+      "created_at": "2025-01-01T00:00:00Z",
+      "updated_at": "2025-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "orders.order",
+    "pk": 3,
+    "fields": {
+      "customer_name": "Charlie",
+      "amount": "2300.00",
+      "status": "PENDING",
+      "created_at": "2025-01-01T00:00:00Z",
+      "updated_at": "2025-01-01T00:00:00Z"
+    }
+  }
+]
